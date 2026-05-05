@@ -16,6 +16,18 @@ const TIMELINE = [
     ],
   },
   {
+    date: 'May 2025 – Present',
+    role: 'Backend Engineer',
+    company: 'Log-to-Insight Observability Platform',
+    type: 'Personal Project',
+    isEdu: false,
+    bullets: [
+      'Built an ELK-style distributed log ingestion pipeline — Kafka EOS → Elasticsearch hot tier → AWS S3/Glacier cold archival',
+      'Java 21 virtual threads (Project Loom) driving 3-replica ingestion workers for high-concurrency I/O without reactive complexity',
+      'Sliding-window anomaly detector alerts on 500%+ error-rate spikes; search-after pagination bypasses Elasticsearch 10k doc limit at archival scale',
+    ],
+  },
+  {
     date: 'Mar 2025 – Aug 2025',
     role: 'AI Integration Developer',
     company: 'AI Translation & Assistant Tool',

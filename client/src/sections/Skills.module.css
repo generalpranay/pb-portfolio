@@ -98,6 +98,10 @@
 .agileCard    { grid-column: 5 / 9;  grid-row: 5; }
 .mulesoftCard { grid-column: 9 / 13; grid-row: 5; }
 
+/* Row 6: Kafka (1–7), Observability (7–13) */
+.kafkaCard        { grid-column: 1 / 7;  grid-row: 6; }
+.observabilityCard { grid-column: 7 / 13; grid-row: 6; }
+
 /* ── Hero card: teal border glow ── */
 .heroCard {
   border-color: rgba(0, 200, 150, 0.35);
@@ -365,6 +369,9 @@
   .agileCard    { grid-column: 3 / 5; grid-row: auto; }
   .mulesoftCard { grid-column: 5 / 7; grid-row: auto; }
 
+  .kafkaCard         { grid-column: 1 / 4; grid-row: auto; }
+  .observabilityCard { grid-column: 4 / 7; grid-row: auto; }
+
   .grid { grid-template-columns: repeat(6, 1fr); }
   .sqlSides { width: 130px; }
 }
@@ -390,7 +397,9 @@
   .csharpCard,
   .cicdCard,
   .agileCard,
-  .mulesoftCard { grid-column: auto; grid-row: auto; }
+  .mulesoftCard,
+  .kafkaCard,
+  .observabilityCard { grid-column: auto; grid-row: auto; }
 
   .sqlLayout { flex-direction: column; }
   .sqlSides  { width: 100%; flex-direction: row; flex-wrap: wrap; }
@@ -419,7 +428,9 @@
   .csharpCard,
   .cicdCard,
   .agileCard,
-  .mulesoftCard { grid-column: 1 / -1; grid-row: auto; }
+  .mulesoftCard,
+  .kafkaCard,
+  .observabilityCard { grid-column: 1 / -1; grid-row: auto; }
 
   .card { padding: 18px; }
   .cardName { font-size: 14px; white-space: normal; }

@@ -143,6 +143,28 @@ function AgileIcon() {
   );
 }
 
+function KafkaIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+      <rect x="3" y="10" width="18" height="4" rx="2" fill="rgba(0,200,150,0.08)" stroke="#00c896" strokeWidth="1.2"/>
+      <circle cx="7"  cy="12" r="1.5" fill="#00c896"/>
+      <circle cx="17" cy="12" r="1.5" fill="#00c896"/>
+      <path d="M7 6v3M17 6v3M7 15v3M17 15v3" stroke="#00c896" strokeWidth="1.2" strokeLinecap="round" opacity="0.6"/>
+    </svg>
+  );
+}
+
+function ObservabilityIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
+      <polyline points="3,17 7,11 11,14 15,7 21,9" stroke="#8c85ff" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
+      <circle cx="7"  cy="11" r="1.5" fill="#8c85ff"/>
+      <circle cx="15" cy="7"  r="1.5" fill="#8c85ff"/>
+      <path d="M3 21h18" stroke="#8c85ff" strokeWidth="1" opacity="0.4"/>
+    </svg>
+  );
+}
+
 function MulesoftIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" width="22" height="22">
@@ -307,7 +329,7 @@ export default function Skills() {
               level="Advanced"
             />
             <p className={styles.cardDesc}>
-              Cascading OO logic, JUnit test suites, REST API backends with clean layered architecture.
+              Java 21 virtual threads (Project Loom), cascading OO logic, JUnit test suites, and REST API backends with clean layered architecture.
             </p>
           </Card>
 
@@ -387,6 +409,38 @@ export default function Skills() {
             <p className={styles.cardDesc}>
               Scrum, sprint planning, stakeholder data mapping, and full technical documentation delivery.
             </p>
+          </Card>
+
+          {/* ── Apache Kafka ── */}
+          <Card className={styles.kafkaCard} delay={0.18}>
+            <CardHeader
+              icon={<KafkaIcon />}
+              iconColor="rgba(0,200,150,0.1)"
+              title="Apache Kafka"
+              level="Advanced"
+            />
+            <p className={styles.cardDesc}>
+              Exactly-Once Semantics (EOS) with manual commit boundaries, StickyPartitionAssignor, and partition revocation listeners — zero data loss under broker-kill chaos tests.
+            </p>
+            <div className={styles.chips}>
+              {['Kafka 3.6', 'EOS', 'Spring Boot', 'AWS MSK'].map(c => <Chip key={c} label={c} />)}
+            </div>
+          </Card>
+
+          {/* ── Observability Stack ── */}
+          <Card className={styles.observabilityCard} delay={0.2}>
+            <CardHeader
+              icon={<ObservabilityIcon />}
+              iconColor="rgba(140,133,255,0.1)"
+              title="Observability Stack"
+              level="Advanced"
+            />
+            <p className={styles.cardDesc}>
+              End-to-end telemetry with OpenTelemetry Java SDK; hot-tier log search in Elasticsearch with day-partitioned indices; time-series metrics in InfluxDB; live dashboards in Prometheus + Grafana.
+            </p>
+            <div className={styles.chips}>
+              {['Elasticsearch', 'InfluxDB', 'OpenTelemetry', 'Prometheus', 'Grafana'].map(c => <Chip key={c} label={c} />)}
+            </div>
           </Card>
 
           {/* ── MuleSoft ── */}
