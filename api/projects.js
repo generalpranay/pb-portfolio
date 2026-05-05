@@ -71,6 +71,24 @@ const PROJECTS = [
     tags: ['Azure AI', 'OpenAI', 'Async Streaming', 'Agile', 'Node.js', 'REST API'],
     link: null,
   },
+  {
+    id: 5,
+    number: '05',
+    title: 'Log-to-Insight Observability Platform',
+    org: 'Personal Project',
+    period: 'Jan 2025 – Present',
+    type: 'Backend Engineer',
+    description:
+      'Engineered an ELK-style distributed observability platform from scratch, ingesting high-volume log streams via Apache Kafka with full Exactly-Once Semantics across 3 replica ingestion workers powered by Java 21 virtual threads. Built a dual-tier storage strategy — Elasticsearch for 7-day hot-tier queries and AWS S3/Glacier for long-term cold archival — with a sliding-window anomaly detector and end-to-end OpenTelemetry instrumentation feeding live Grafana dashboards.',
+    impact: [
+      'Kafka EOS pipeline with manual commit boundaries — zero message loss under broker kill chaos tests',
+      'Sliding-window anomaly detector fires on 500%+ error-rate spikes in near real-time across any (service, statusCode) pair',
+      'search-after pagination bypasses Elasticsearch 10k doc ceiling for S3 archival at arbitrary index scale',
+      'Virtual threads (Project Loom) over WebFlux — blocking I/O concurrency at thread-per-request scale without reactive complexity',
+    ],
+    tags: ['Java 21', 'Kafka', 'Elasticsearch', 'InfluxDB', 'AWS S3', 'Spring Boot', 'Docker'],
+    link: null,
+  },
 ];
 
 export default function handler(req, res) {

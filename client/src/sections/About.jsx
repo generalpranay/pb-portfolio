@@ -11,7 +11,8 @@ const PROFILE_STR = `{
   "github": "generalpranay",
   "stack": [
     "Angular", "Flutter",
-    "Java", "Node.js", "React"
+    "Java", "Node.js", "React",
+    "Kafka"
   ],
   "cloud": [
     "Azure", "Firebase", "Docker"
@@ -21,7 +22,8 @@ const PROFILE_STR = `{
   "specialties": [
     "System Design",
     "REST API Architecture",
-    "Enterprise Integration"
+    "Enterprise Integration",
+    "Observability & Telemetry"
   ]
 }`;
 
