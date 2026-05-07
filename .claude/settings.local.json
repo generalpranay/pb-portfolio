@@ -2,7 +2,14 @@
   "permissions": {
     "allow": [
       "WebFetch(domain:pb-portfolio-production.up.railway.app)",
-      "Bash(npm run:*)"
+      "Bash(npm run:*)",
+      "PowerShell(Get-Process *)",
+      "PowerShell(Start-Sleep -Seconds 3; Invoke-RestMethod -Uri \"http://localhost:4000/api/health\" -ErrorAction SilentlyContinue)",
+      "PowerShell(Start-Sleep -Seconds 4; try { Invoke-RestMethod -Uri \"http://localhost:4000/api/health\" } catch { Write-Host \"Server not responding: $_\" })",
+      "PowerShell(Start-Sleep -Seconds 3; $r = Invoke-WebRequest -Uri \"http://localhost:4000/api/health\" -UseBasicParsing -ErrorAction SilentlyContinue; if \\($r\\) { $r.Content } else { \"No response\" })",
+      "PowerShell($body = '{\"name\":\"Test\",\"email\":\"test@example.com\",\"subject\":\"Test\",\"message\":\"Hello\"}'; $r = Invoke-WebRequest -Uri \"http://localhost:4000/api/contact\" -Method POST -Body $body -ContentType \"application/json\" -UseBasicParsing -ErrorAction SilentlyContinue; Write-Host \"Status: $\\($r.StatusCode\\)\"; Write-Host \"Body: $\\($r.Content\\)\")",
+      "PowerShell($r = Invoke-WebRequest -Uri \"http://localhost:4000/api/health\" -UseBasicParsing -ErrorAction SilentlyContinue; if \\($r\\) { $r.Content } else { \"Server down\" })",
+      "PowerShell($body = '{\"name\":\"Test\",\"email\":\"test@example.com\",\"subject\":\"Test\",\"message\":\"Hello\"}'; try { $r = Invoke-WebRequest -Uri \"http://localhost:4000/api/contact\" -Method POST -Body $body -ContentType \"application/json\" -UseBasicParsing -TimeoutSec 30; Write-Host \"Status: $\\($r.StatusCode\\)\"; Write-Host \"Body: $\\($r.Content\\)\" } catch { Write-Host \"Error: $\\($_.Exception.Message\\)\"; Write-Host \"Response: $\\($_.Exception.Response\\)\" })"
     ]
   }
 }
