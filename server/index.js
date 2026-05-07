@@ -45,5 +45,8 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`\n  Server running on http://localhost:${PORT}`);
-  console.log(`  Client origin:   ${CLIENT_URL}\n`);
+  console.log(`  Client origin:   ${CLIENT_URL}`);
+  console.log(`  EMAIL_USER:      ${process.env.EMAIL_USER || '*** NOT SET ***'}`);
+  console.log(`  EMAIL_PASS:      ${process.env.EMAIL_PASS ? '***set***' : '*** NOT SET ***'}`);
+  console.log(`  EMAIL_TO:        ${process.env.EMAIL_TO  || '*** NOT SET ***'}\n`);
 });

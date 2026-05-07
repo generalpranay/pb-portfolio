@@ -20,8 +20,8 @@ function sanitize(str) {
 }
 
 router.post('/', limiter, async (req, res) => {
-  const name = sanitize(req.body.name);
-  const email = sanitize(req.body.email);
+  const name    = sanitize(req.body.name);
+  const email   = sanitize(req.body.email);
   const subject = sanitize(req.body.subject);
   const message = sanitize(req.body.message);
 
@@ -33,26 +33,27 @@ router.post('/', limiter, async (req, res) => {
     return res.status(400).json({ error: 'Invalid email address.' });
   }
 
-  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
-    console.warn('SMTP credentials not configured — skipping email send.');
+  const EMAIL_USER = process.env.EMAIL_USER;
+  const EMAIL_PASS = process.env.EMAIL_PASS;
+  const EMAIL_TO   = process.env.EMAIL_TO || EMAIL_USER;
+
+  if (!EMAIL_USER || !EMAIL_PASS) {
+    console.error('[contact] EMAIL_USER or EMAIL_PASS not set in environment.');
     return res.status(500).json({ error: 'Email service not configured on this server.' });
   }
 
   const transporter = nodemailer.createTransport({
     service: 'gmail',
-    auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS,
-    },
+    auth: { user: EMAIL_USER, pass: EMAIL_PASS },
   });
 
   const htmlMessage = message.replace(/\n/g, '<br>');
 
   try {
-    // Notification to Pranay
+    // Notification to portfolio owner
     await transporter.sendMail({
-      from: `"Portfolio Contact" <${process.env.SMTP_USER}>`,
-      to: process.env.SMTP_USER,
+      from:    `"Portfolio Contact" <${EMAIL_USER}>`,
+      to:      EMAIL_TO,
       replyTo: email,
       subject: `[Portfolio] ${subject}`,
       html: `
@@ -70,8 +71,8 @@ router.post('/', limiter, async (req, res) => {
 
     // Auto-reply to sender
     await transporter.sendMail({
-      from: `"Pranay Bhalsod" <${process.env.SMTP_USER}>`,
-      to: email,
+      from:    `"Pranay Bhalsod" <${EMAIL_USER}>`,
+      to:      email,
       subject: `Re: ${subject}`,
       html: `
         <div style="font-family:sans-serif;max-width:600px;margin:0 auto;">
@@ -92,9 +93,9 @@ router.post('/', limiter, async (req, res) => {
       `,
     });
 
-    return res.json({ message: 'Message sent successfully! I\'ll be in touch soon.' });
+    return res.json({ message: "Message sent successfully! I'll be in touch soon." });
   } catch (err) {
-    console.error('Nodemailer error:', err.message);
+    console.error('[contact] Nodemailer error:', err.message);
     return res.status(500).json({ error: 'Failed to send message. Please email directly at bhalsodph@gmail.com.' });
   }
 });
