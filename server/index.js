@@ -1,7 +1,12 @@
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
-import 'dotenv/config';
+import dotenv from 'dotenv';
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: join(__dirname, '.env') });
 import contactRouter from './routes/contact.js';
 import githubRouter from './routes/github.js';
 import projectsRouter from './routes/projects.js';
