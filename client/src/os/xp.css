@@ -1,0 +1,201 @@
+/* PranayOS — XP-inspired desktop styles */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font-family: Tahoma, Verdana, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  color: #000;
+  background: #3a7bd5;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: #0b4fb0; }
+a:hover { color: #c2410c; }
+button { font-family: inherit; }
+:focus-visible { outline: 2px dotted #000; outline-offset: 1px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ── Desktop ─────────────────────────────────────── */
+.os { height: 100vh; height: 100dvh; min-height: 520px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.os-wall { position: absolute; inset: 0; background: #3a7bd5 url('/wallpaper.jpg') center / cover no-repeat; }
+.os-desk { position: relative; flex: 1; min-height: 0; }
+.dicons { position: absolute; left: 10px; top: 12px; display: flex; flex-direction: column; flex-wrap: wrap; gap: 6px; max-height: calc(100% - 24px); z-index: 1; }
+.dicon {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; width: 88px; padding: 6px 2px;
+  background: none; border: 1px solid transparent; color: #fff; font-size: 12px; line-height: 1.25;
+  text-shadow: 1px 1px 2px #000, 0 0 4px #000; cursor: pointer; text-decoration: none; text-align: center;
+}
+.dicon:hover, .dicon:focus-visible { background: rgba(49, 106, 197, .55); border: 1px dotted #fff; outline: none; color: #fff; }
+
+/* ── Window ─────────────────────────────────────── */
+.win {
+  position: absolute; display: flex; flex-direction: column; max-width: calc(100vw - 8px); max-height: calc(100% - 8px);
+  background: #ece9d8; border: 3px solid #0831d9; border-top: 0; border-radius: 8px 8px 0 0;
+  box-shadow: 3px 6px 18px rgba(0, 0, 0, .45);
+}
+.win.off { border-color: #7a96df; }
+.win.max { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; max-height: 100%; max-width: 100%; border-radius: 0; }
+.tb {
+  display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 5px 0 8px; margin: 0 -3px;
+  border-radius: 8px 8px 0 0; flex-shrink: 0; cursor: move; touch-action: none; user-select: none;
+  background: linear-gradient(#0997ff, #0053ee 14%, #0050ee 80%, #0066ff 92%, #0050ee);
+  color: #fff; font: bold 13px 'Trebuchet MS', Tahoma, sans-serif; text-shadow: 1px 1px #0f1089;
+}
+.win.max .tb { border-radius: 0; cursor: default; }
+.win.off .tb { background: linear-gradient(#7697e7, #9db9eb 30%, #7b9de7); }
+.tt { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tbtn {
+  width: 24px; height: 24px; border: 1px solid #fff; border-radius: 3px; padding: 0; cursor: pointer;
+  display: grid; place-items: center; color: #fff;
+  background: linear-gradient(135deg, #4c96ff, #1c5fe0);
+}
+.tbtn:hover { filter: brightness(1.15); }
+.tbtn.x { background: linear-gradient(135deg, #e8866e, #c3381c); }
+.menubar { display: flex; gap: 14px; padding: 3px 8px; font-size: 12px; border-bottom: 1px solid #d0d0bf; flex-shrink: 0; }
+.wbody { overflow: auto; flex: 1; min-height: 0; }
+.statusbar { display: flex; gap: 16px; padding: 3px 10px; font-size: 11px; border-top: 1px solid #d0d0bf; flex-shrink: 0; color: #333; }
+
+/* ── Controls ───────────────────────────────────── */
+.xpbtn {
+  font: 12px Tahoma, sans-serif; padding: 6px 16px; min-height: 30px; border: 1px solid #003c74; border-radius: 3px;
+  background: linear-gradient(#fff, #ecebe6 86%, #d6d0c5); color: #000; cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+}
+.xpbtn:hover { box-shadow: inset 0 0 0 2px #f9b54b; color: #000; }
+.xpbtn:disabled { color: #8a8a8a; cursor: default; box-shadow: none; }
+.field { border: 1px solid #7f9db9; padding: 6px 8px; font: 13px Tahoma, sans-serif; background: #fff; width: 100%; }
+.field:focus { outline: 1px solid #316ac5; }
+.linkbtn { all: unset; color: #0b4fb0; cursor: pointer; }
+.linkbtn:hover { text-decoration: underline; }
+.linkbtn:focus-visible { outline: 2px dotted #000; }
+.h-title { margin: 0; font: bold 20px 'Trebuchet MS', Tahoma, sans-serif; color: #0b3a8c; }
+.muted { color: #555; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid #a9c1ea; border-radius: 2px;
+  background: #eef3fc; color: #0b3a8c; font-size: 11px; cursor: pointer; font-family: inherit;
+}
+.chip:hover { background: #d6e3fa; }
+.chip.static { cursor: default; }
+.badge-new { background: #e8862e; color: #000; font-size: 10px; font-weight: bold; padding: 1px 6px; border-radius: 2px; }
+
+/* Tabs (property sheet) */
+.tabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 8px 8px 0; }
+.tab {
+  padding: 5px 10px; border: 1px solid #919b9c; border-bottom: 0; border-radius: 3px 3px 0 0;
+  background: linear-gradient(#fff, #f3f3ef); font-size: 12px; cursor: pointer; position: relative; top: 1px;
+}
+.tab[aria-selected='true'] { background: #fcfcfe; border-top: 3px solid #e68b2c; z-index: 1; font-weight: bold; }
+.tabpanel { margin: 0 8px 8px; border: 1px solid #919b9c; background: #fcfcfe; padding: 14px; flex: 1; min-height: 0; overflow: auto; }
+
+/* Explorer */
+.xp-side { width: 190px; flex-shrink: 0; background: linear-gradient(#7ba2e7, #6375d6); padding: 12px; overflow: auto; }
+.xp-box { background: #fff; border-radius: 4px 4px 0 0; overflow: hidden; margin-bottom: 12px; }
+.xp-box h3 { margin: 0; background: linear-gradient(90deg, #fff, #c6d3f7); padding: 6px 10px; color: #215dc6; font-size: 12px; }
+.xp-box div { background: #d6dff7; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; font-size: 12px; line-height: 1.4; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.pitem {
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 6px;
+  border: 1px solid transparent; background: none; font: 12px Tahoma, sans-serif; cursor: pointer; text-align: center;
+}
+.pitem:hover, .pitem:focus-visible { background: #e3ecfb; border-color: #a9c1ea; }
+
+/* ── Taskbar & Start ────────────────────────────── */
+.taskbar {
+  position: relative; z-index: 1001; height: 40px; flex-shrink: 0; display: flex; align-items: center; gap: 6px;
+  background: linear-gradient(#3f8cf3, #245edc 12%, #245edc 88%, #1941a5);
+}
+.startbtn {
+  height: 40px; padding: 0 22px 0 12px; border: 0; border-radius: 0 12px 12px 0; cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  background: linear-gradient(#5eac56, #3c9e3c 20%, #2f8a2f 80%, #2a7a2a); color: #fff;
+  font: italic bold 19px 'Trebuchet MS', sans-serif; text-shadow: 1px 1px 2px #1a4d1a; box-shadow: 2px 0 4px rgba(0, 0, 0, .4);
+}
+.startbtn:hover, .startbtn[aria-expanded='true'] { filter: brightness(1.1); }
+.tasks { flex: 1; min-width: 0; display: flex; gap: 4px; overflow: hidden; }
+.task {
+  display: flex; align-items: center; gap: 6px; min-width: 0; width: 170px; height: 30px; padding: 0 10px;
+  border: 1px solid #1a49b5; border-radius: 3px; background: linear-gradient(#3c81f3, #2a68de); color: #fff;
+  font-size: 12px; cursor: pointer; white-space: nowrap;
+}
+.task span { overflow: hidden; text-overflow: ellipsis; }
+.task.on { background: linear-gradient(#1e52b7, #1a47a6); box-shadow: inset 1px 1px 3px rgba(0, 0, 0, .5); }
+.tray {
+  height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 14px; color: #fff; font-size: 12px;
+  background: linear-gradient(#0c9eef, #0f8cef 15%, #0d7dd8); border-left: 1px solid #0b4fb0;
+}
+.startmenu {
+  position: absolute; left: 0; bottom: 40px; width: min(420px, 100%); z-index: 1000; border: 2px solid #0b3a8c;
+  border-radius: 8px 8px 0 0; overflow: hidden; box-shadow: 4px 0 14px rgba(0, 0, 0, .45);
+}
+.sm-head { display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: #fff; font: bold 15px 'Trebuchet MS', sans-serif; text-shadow: 1px 1px #0f1089; background: linear-gradient(#1868ce, #0e60cb 40%, #0b53b4); }
+.sm-avatar { width: 44px; height: 44px; border-radius: 4px; border: 2px solid #fff; background: #2d6bd3; display: grid; place-items: center; }
+.sm-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 2px solid #e8862e; }
+.sm-left { background: #fff; padding: 6px 0; }
+.sm-right { background: #d3e5fa; border-left: 1px solid #95bdee; padding: 6px 0; }
+.sm {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border: 0; background: none;
+  text-align: left; font: 12px Tahoma, sans-serif; color: #000; cursor: pointer; text-decoration: none;
+}
+.sm:hover, .sm:focus-visible { background: #316ac5; color: #fff; outline: none; }
+.sm-foot { display: flex; justify-content: flex-end; padding: 6px 10px; background: linear-gradient(#1868ce, #0b53b4); }
+.sm-foot button { background: none; border: 0; color: #fff; cursor: pointer; font-size: 12px; padding: 6px 8px; }
+.balloon {
+  position: absolute; right: 12px; bottom: 50px; width: 260px; z-index: 1002; background: #ffffe1; border: 1px solid #000;
+  border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.45; box-shadow: 2px 3px 8px rgba(0, 0, 0, .35);
+}
+.balloon-x { width: 22px; height: 22px; border: 1px solid #999; border-radius: 3px; background: #fff; cursor: pointer; padding: 0; }
+
+/* ── Phones: windows become full-width sheets ────── */
+@media (max-width: 760px) {
+  .win, .win.max { left: 4px !important; right: 4px; top: 4px !important; width: auto !important; height: auto !important; max-height: calc(100% - 8px); border-radius: 8px 8px 0 0; }
+  .tb { cursor: default; }
+  .dicons { flex-direction: row; max-height: none; right: 10px; }
+  .task { width: auto; flex: 1; max-width: 140px; }
+  .hide-sm { display: none !important; }
+  .xp-side { display: none; }
+  .tabpanel { padding: 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .win { animation: winOpen .14s ease-out; }
+  @keyframes winOpen { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+
+/* ── Boot + welcome screens ─────────────────────── */
+.boot { position: fixed; inset: 0; z-index: 5000; cursor: progress; transition: opacity .35s ease; }
+.boot-out { opacity: 0; pointer-events: none; }
+.boot-black { position: absolute; inset: 0; background: #000; color: #fff; display: flex; flex-direction: column; }
+.boot-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.boot-logo { display: flex; align-items: center; gap: 14px; }
+.boot-logo svg { width: 64px; height: 64px; }
+.boot-name { font: italic 52px 'Trebuchet MS', 'Franklin Gothic Medium', sans-serif; letter-spacing: -1px; }
+.boot-name b { color: #ff8a3d; font-weight: bold; }
+.boot-edition { font: 15px 'Trebuchet MS', sans-serif; color: #c9c9c9; margin-bottom: 40px; }
+.boot-bar { width: 160px; height: 20px; padding: 2px; border: 2px solid #b2b2b2; border-radius: 5px; overflow: hidden; position: relative; }
+.boot-blocks { position: absolute; top: 3px; left: 0; display: flex; gap: 2px; animation: bootSlide 1.6s linear infinite; }
+.boot-blocks i { width: 9px; height: 12px; border-radius: 1px; background: linear-gradient(#2838c7, #3a7bf5 45%, #2838c7); }
+@keyframes bootSlide { from { transform: translateX(-36px); } to { transform: translateX(164px); } }
+.boot-foot { display: flex; justify-content: space-between; padding: 0 28px 22px; font-size: 12px; color: #9a9a9a; }
+
+.welcome { position: absolute; inset: 0; display: flex; flex-direction: column; background: #5a7edc; color: #fff; animation: fadeIn .3s ease; }
+.welcome-band { height: 80px; flex-shrink: 0; background: #00309c; display: flex; align-items: center; justify-content: flex-end; padding: 0 28px; }
+.welcome-band.top { border-bottom: 2px solid #f8b23c; box-shadow: 0 2px 0 rgba(255, 255, 255, .25); }
+.welcome-band.bottom { border-top: 2px solid #f8b23c; background: linear-gradient(90deg, #00309c, #1c49b7); }
+.welcome-mid { flex: 1; display: flex; align-items: center; justify-content: center; gap: 56px; flex-wrap: wrap; padding: 20px;
+  background: radial-gradient(circle at 18% 22%, rgba(255, 255, 255, .35), transparent 45%), linear-gradient(90deg, #5a7edc, #7698e6 50%, #5a7edc); }
+.welcome-word { font: italic bold 64px 'Trebuchet MS', 'Franklin Gothic Medium', sans-serif; text-shadow: 2px 2px 6px rgba(0, 0, 50, .4); }
+.welcome-user { display: flex; align-items: center; gap: 14px; padding-left: 40px; border-left: 1px solid rgba(255, 255, 255, .6); font: 18px Tahoma, sans-serif; }
+.welcome-user b { display: block; font-size: 20px; }
+.welcome-user small { font-size: 13px; color: #dce6ff; }
+.welcome-tile { width: 64px; height: 64px; border: 3px solid #fff; border-radius: 6px; display: grid; place-items: center;
+  background: linear-gradient(135deg, #f8b23c, #e8762e); font: bold 26px 'Trebuchet MS', sans-serif; box-shadow: 2px 2px 6px rgba(0, 0, 0, .3); }
+.boot-skip { background: none; border: 1px solid rgba(255, 255, 255, .7); border-radius: 3px; color: #fff; padding: 6px 16px; cursor: pointer; font: 12px Tahoma, sans-serif; }
+.boot-skip:hover { background: rgba(255, 255, 255, .15); }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 760px) {
+  .boot-name { font-size: 38px; }
+  .boot-logo svg { width: 46px; height: 46px; }
+  .welcome-word { font-size: 46px; }
+  .welcome-mid { gap: 24px; flex-direction: column; }
+  .welcome-user { border-left: 0; padding-left: 0; }
+  .welcome-band { height: 56px; }
+}
