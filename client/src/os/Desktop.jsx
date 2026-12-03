@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import Window from './Window.jsx';
-import { APP_ICONS, LinkedInIcon, StartFlag } from './icons.jsx';
+import { APP_ICONS, LinkedInIcon, LogoMark } from './icons.jsx';
 import { PROFILE } from '../data/portfolio.js';
 import AboutApp from '../apps/AboutApp.jsx';
 import NotepadApp from '../apps/NotepadApp.jsx';
@@ -196,7 +196,7 @@ export default function Desktop() {
           aria-haspopup="menu"
           onClick={() => setStartOpen((o) => !o)}
         >
-          <StartFlag />
+          <LogoMark size={22} />
           start
         </button>
         <div className="tasks">

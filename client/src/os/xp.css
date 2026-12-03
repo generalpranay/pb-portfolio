@@ -166,7 +166,7 @@ button { font-family: inherit; }
 .boot-black { position: absolute; inset: 0; background: #000; color: #fff; display: flex; flex-direction: column; }
 .boot-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
 .boot-logo { display: flex; align-items: center; gap: 14px; }
-.boot-logo svg { width: 64px; height: 64px; }
+.boot-logo svg { width: 72px; height: 72px; }
 .boot-name { font: italic 52px 'Trebuchet MS', 'Franklin Gothic Medium', sans-serif; letter-spacing: -1px; }
 .boot-name b { color: #ff8a3d; font-weight: bold; }
 .boot-edition { font: 15px 'Trebuchet MS', sans-serif; color: #c9c9c9; margin-bottom: 40px; }

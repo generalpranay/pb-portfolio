@@ -1,3 +1,5 @@
+import { useId } from 'react';
+
 // Small hand-drawn icons for desktop, title bars, taskbar and Start menu.
 const S = { 'aria-hidden': true, viewBox: '0 0 32 32' };
 
@@ -78,14 +80,22 @@ export function LinkedInIcon({ size = 36 }) {
   );
 }
 
-export function StartFlag() {
-  // Original four-tile mark (not a third-party logo).
+// PranayOS logo: a small XP window with a ">_" prompt.
+export function LogoMark({ size = 20 }) {
+  const id = `lg${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   return (
-    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20">
-      <rect x="1" y="1" width="8" height="8" rx="2" fill="#ff7b39" />
-      <rect x="11" y="1" width="8" height="8" rx="2" fill="#8be06a" />
-      <rect x="1" y="11" width="8" height="8" rx="2" fill="#5fb6ff" />
-      <rect x="11" y="11" width="8" height="8" rx="2" fill="#ffd64a" />
+    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#3C8CFF" />
+          <stop offset="1" stopColor="#0050EE" />
+        </linearGradient>
+      </defs>
+      <rect x="3.5" y="6.5" width="57" height="51" rx="7" fill="#ECE9D8" stroke="#0831D9" strokeWidth={size < 40 ? 4 : 3} />
+      <path d="M3.5 13.5a7 7 0 0 1 7-7h43a7 7 0 0 1 7 7V21H3.5Z" fill={`url(#${id})`} />
+      {size >= 32 && <rect x="47" y="9.5" width="9" height="8" rx="2" fill="#E2512E" stroke="#fff" strokeWidth="1" />}
+      <path d="M14 30L22.5 37.5L14 45" stroke="#0B3A9C" strokeWidth={size < 40 ? 6 : 5} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="27" y="41" width="17" height={size < 40 ? 6 : 5} rx="1.5" fill="#FF8A3D" />
     </svg>
   );
 }

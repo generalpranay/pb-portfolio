@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { PROFILE } from '../data/portfolio.js';
-import { StartFlag } from './icons.jsx';
+import { LogoMark } from './icons.jsx';
 
 // Boot (black screen + progress bar) → Welcome (blue sign-in screen) → desktop.
 const BOOT_MS = 2600;
@@ -48,7 +48,7 @@ export default function BootScreen({ onDone }) {
         <div className="boot-black">
           <div className="boot-center">
             <div className="boot-logo">
-              <StartFlag />
+              <LogoMark size={72} />
               <span className="boot-name">Pranay<b>OS</b></span>
             </div>
             <div className="boot-edition">Software Developer Edition</div>
