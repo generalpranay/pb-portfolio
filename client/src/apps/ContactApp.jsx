@@ -29,6 +29,12 @@ export default function ContactApp() {
     }
   };
 
+  // Opens the visitor's own email app with their message filled in.
+  const mailtoHref = () => {
+    const body = `${form.message}\n\n— ${form.name}${form.email ? ` (${form.email})` : ''}`;
+    return `mailto:${PROFILE.email}?subject=${encodeURIComponent(form.subject || 'Hello from your portfolio')}&body=${encodeURIComponent(body)}`;
+  };
+
   const onSubmit = async (e) => {
     e.preventDefault();
     if (!form.name || !form.email || !form.subject || !form.message) {
@@ -47,11 +53,14 @@ export default function ContactApp() {
       if (res.ok) {
         setFeedback({ ok: true, msg: data.message || "Message sent! I'll be in touch soon." });
         setForm(EMPTY);
+      } else if (res.status === 400 || res.status === 429) {
+        setFeedback({ ok: false, msg: data.error || 'Please check the form and try again.' });
       } else {
-        setFeedback({ ok: false, msg: data.error || `Something went wrong. Email me at ${PROFILE.email}.` });
+        // Server problem: keep what they typed and offer their email app instead.
+        setFeedback({ ok: false, fallback: true, msg: `${data.error || "Your message couldn't be sent."} You can send it from your own email app instead:` });
       }
     } catch {
-      setFeedback({ ok: false, msg: `Network error. Email me directly at ${PROFILE.email}.` });
+      setFeedback({ ok: false, fallback: true, msg: 'No connection to the server. You can send it from your own email app instead:' });
     } finally {
       setLoading(false);
     }
@@ -84,7 +93,7 @@ export default function ContactApp() {
 
       {/* Message form */}
       <form onSubmit={onSubmit} noValidate>
-        <div style={{ display: 'grid', gridTemplateColumns: '72px minmax(0, 1fr)', gap: 8, alignItems: 'center' }}>
+        <div className="form-grid" style={{ display: 'grid', gridTemplateColumns: '72px minmax(0, 1fr)', gap: 8, alignItems: 'center' }}>
           <span>To:</span>
           <span className="field" style={{ background: '#f4f3ee' }}>{PROFILE.email}</span>
           <label htmlFor="cf-name">Name:</label>
@@ -100,6 +109,12 @@ export default function ContactApp() {
         {feedback && (
           <p role="alert" style={{ margin: '8px 0 0', padding: '6px 8px', border: `1px solid ${feedback.ok ? '#2e9e2e' : '#c3381c'}`, background: feedback.ok ? '#eaf7ea' : '#fdecea' }}>
             {feedback.msg}
+            {feedback.fallback && (
+              <>
+                {' '}
+                <a className="xpbtn" href={mailtoHref()} style={{ marginTop: 6, padding: '3px 12px' }}>Open in my email app</a>
+              </>
+            )}
           </p>
         )}
 

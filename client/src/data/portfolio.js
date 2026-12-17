@@ -12,6 +12,7 @@ export const PROFILE = {
   github: 'https://github.com/generalpranay',
   githubUser: 'generalpranay',
   site: 'https://pranaybhalsod.com',
+  resume: '/Pranay-Bhalsod-Resume.pdf',
   status: 'Open to work: Calgary, remote, or relocation (Canada & abroad)',
   summary:
     'Full-stack and mobile developer who builds systems end to end, from Kafka pipelines and Spring Boot APIs to Flutter and Expo apps. I use AI-assisted development as a deliberate part of how I ship, and I back it with tests, load checks and clean handoffs.',
@@ -33,6 +34,7 @@ export const NEWS = `WHAT'S NEW — December 2026
 [+] Shipped Log-to-Insight (May 2026) plus its own test suite (Jun 2026)
 [+] AI Life Planner rebuilt: React/TS + deterministic Python engines + Flutter
 [+] New portfolio: you're looking at it
+[+] Résumé now downloadable as a PDF (Résumé.doc → Download)
 [~] In progress: AZ-900, IBM Java Developer
 [✓] HackerRank: Spring Boot REST API, SQL
 
@@ -286,7 +288,7 @@ export const EXPERIENCE = [
     company: 'Sathu United Incorporated',
     period: 'Jun 2026 – Present',
     type: 'Part-time',
-    bullets: [],
+    bullets: ['Build and maintain the company’s WordPress websites'],
   },
   {
     role: 'Full-Stack Developer',
@@ -314,7 +316,7 @@ export const EXPERIENCE = [
     company: 'EEC, India',
     period: '2023 – 2024',
     type: 'Full-time',
-    bullets: [],
+    bullets: ['Managed IT support across 4 offices', 'Resolved hardware, software and network issues for staff'],
   },
 ];
 

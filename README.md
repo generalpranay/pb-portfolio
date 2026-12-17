@@ -10,7 +10,7 @@ Live site: https://pranaybhalsod.com
 |---|---|
 | About Me | Profile, status and quick facts |
 | My Projects | Project list, served by the `/api/projects` endpoint |
-| Résumé.doc | Résumé |
+| Résumé.doc | Résumé, with a PDF download (`client/public/Pranay-Bhalsod-Resume.pdf`) |
 | Skills | Skills grouped by area |
 | Get in touch | Contact form that sends an email through `/api/contact` |
 | GitHub | Public repos fetched live through `/api/github/repos` |
@@ -23,7 +23,7 @@ All profile and project content lives in `client/src/data/portfolio.js`.
 - **Client:** React 18 + Vite 6 (`client/`)
 - **API (local / container):** Express with Helmet, CORS and rate limiting (`server/`)
 - **API (Vercel):** serverless functions with the same routes (`api/`)
-- **Email:** Nodemailer over Gmail SMTP
+- **Email:** Nodemailer over Gmail SMTP (`api/_mail.js` and `server/lib/mail.js`, kept identical)
 
 ## Project structure
 
@@ -66,15 +66,15 @@ Set these in `server/.env` for local development. Never commit that file; it is 
 |---|---|---|
 | `PORT` | server | API port (default `4000`) |
 | `CLIENT_URL` | server | Allowed CORS origin (default `http://localhost:5173`) |
-| `EMAIL_USER` | server | Gmail address that sends contact-form mail |
-| `EMAIL_PASS` | server | Gmail App Password for `EMAIL_USER` |
-| `EMAIL_TO` | server | Where contact-form messages are delivered |
-| `SMTP_USER` | `api/` (Vercel) | Gmail address for the serverless contact function |
-| `SMTP_PASS` | `api/` (Vercel) | Gmail App Password for `SMTP_USER` |
+| `EMAIL_USER` | server, `api/` | Gmail address that sends contact-form mail |
+| `EMAIL_PASS` | server, `api/` | Gmail App Password for `EMAIL_USER` (spaces are fine) |
+| `EMAIL_TO` | server, `api/` | Where messages are delivered (defaults to `EMAIL_USER`) |
 | `GITHUB_USERNAME` | server, `api/` | GitHub user whose repos are listed |
 | `GITHUB_TOKEN` | server, `api/` | Optional; raises the GitHub API rate limit |
 
-For Gmail, turn on 2-step verification and create an App Password (Google Account → Security → App Passwords). Your normal password won't work.
+For Gmail, turn on 2-step verification and create an App Password (Google Account → Security → App Passwords). Your normal password won't work. The older `SMTP_USER` / `SMTP_PASS` names still work as a fallback.
+
+If email isn't set up, the contact form says so and offers visitors a button that opens their own email app with their message filled in, so no message is lost.
 
 ## Scripts
 
@@ -87,5 +87,5 @@ For Gmail, turn on 2-step verification and create an App Password (Google Accoun
 
 ## Deployment
 
-- **Vercel:** `vercel.json` builds the client and serves `api/` as serverless functions. Set `SMTP_USER`, `SMTP_PASS` and optionally `GITHUB_TOKEN` in the Vercel project settings.
+- **Vercel:** `vercel.json` builds the client and serves `api/` as serverless functions. In the Vercel project go to Settings → Environment Variables and add `EMAIL_USER`, `EMAIL_PASS`, `EMAIL_TO` (and optionally `GITHUB_TOKEN`) for Production, then redeploy.
 - **Railway / Fly.io / Docker:** `railway.json`, `server/fly.toml` and `server/Dockerfile` deploy only the Express API.

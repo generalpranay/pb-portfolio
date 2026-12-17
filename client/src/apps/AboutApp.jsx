@@ -23,7 +23,7 @@ export default function AboutApp({ openApp }) {
 
       <fieldset style={{ margin: '16px 0 0', border: '1px solid #d0d0bf', borderRadius: 4, padding: '10px 14px' }}>
         <legend style={{ color: '#0046d5', padding: '0 4px' }}>System</legend>
-        <dl style={{ display: 'grid', gridTemplateColumns: '120px minmax(0, 1fr)', rowGap: 6, columnGap: 8, margin: 0, lineHeight: 1.4 }}>
+        <dl className="facts" style={{ display: 'grid', gridTemplateColumns: '120px minmax(0, 1fr)', rowGap: 6, columnGap: 8, margin: 0, lineHeight: 1.4 }}>
           {PROFILE.facts.map(([k, v]) => (
             <div key={k} style={{ display: 'contents' }}>
               <dt className="muted">{k}</dt>
@@ -37,7 +37,7 @@ export default function AboutApp({ openApp }) {
 
       <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 14, flexWrap: 'wrap' }}>
         <button className="xpbtn" onClick={() => openApp('projects')}>View projects</button>
-        <button className="xpbtn" onClick={() => openApp('skills')}>Skills</button>
+        <a className="xpbtn" href={PROFILE.resume} download="Pranay-Bhalsod-Resume.pdf">Download résumé</a>
         <button className="xpbtn" onClick={() => openApp('contact')}>Get in touch</button>
       </div>
     </div>

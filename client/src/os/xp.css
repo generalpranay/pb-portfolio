@@ -16,7 +16,7 @@ button { font-family: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ── Desktop ─────────────────────────────────────── */
-.os { height: 100vh; height: 100dvh; min-height: 520px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+.os { height: 100vh; height: 100dvh; display: flex; flex-direction: column; position: relative; overflow: hidden; }
 .os-wall { position: absolute; inset: 0; background: #3a7bd5 url('/wallpaper.jpg') center / cover no-repeat; }
 .os-desk { position: relative; flex: 1; min-height: 0; }
 .dicons { position: absolute; left: 10px; top: 12px; display: flex; flex-direction: column; flex-wrap: wrap; gap: 6px; max-height: calc(100% - 24px); z-index: 1; }
@@ -101,7 +101,8 @@ button { font-family: inherit; }
 
 /* ── Taskbar & Start ────────────────────────────── */
 .taskbar {
-  position: relative; z-index: 1001; height: 40px; flex-shrink: 0; display: flex; align-items: center; gap: 6px;
+  position: relative; z-index: 1001; height: calc(40px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom);
+  flex-shrink: 0; display: flex; align-items: center; gap: 6px;
   background: linear-gradient(#3f8cf3, #245edc 12%, #245edc 88%, #1941a5);
 }
 .startbtn {
@@ -124,7 +125,7 @@ button { font-family: inherit; }
   background: linear-gradient(#0c9eef, #0f8cef 15%, #0d7dd8); border-left: 1px solid #0b4fb0;
 }
 .startmenu {
-  position: absolute; left: 0; bottom: 40px; width: min(420px, 100%); z-index: 1000; border: 2px solid #0b3a8c;
+  position: absolute; left: 0; bottom: calc(40px + env(safe-area-inset-bottom)); width: min(420px, 100%); z-index: 1000; border: 2px solid #0b3a8c;
   border-radius: 8px 8px 0 0; overflow: hidden; box-shadow: 4px 0 14px rgba(0, 0, 0, .45);
 }
 .sm-head { display: flex; align-items: center; gap: 10px; padding: 8px 10px; color: #fff; font: bold 15px 'Trebuchet MS', sans-serif; text-shadow: 1px 1px #0f1089; background: linear-gradient(#1868ce, #0e60cb 40%, #0b53b4); }
@@ -145,19 +146,76 @@ button { font-family: inherit; }
 }
 .balloon-x { width: 22px; height: 22px; border: 1px solid #999; border-radius: 3px; background: #fff; cursor: pointer; padding: 0; }
 
-/* ── Phones: windows become full-width sheets ────── */
-@media (max-width: 760px) {
-  .win, .win.max { left: 4px !important; right: 4px; top: 4px !important; width: auto !important; height: auto !important; max-height: calc(100% - 8px); border-radius: 8px 8px 0 0; }
-  .tb { cursor: default; }
-  .dicons { flex-direction: row; max-height: none; right: 10px; }
-  .task { width: auto; flex: 1; max-width: 140px; }
-  .hide-sm { display: none !important; }
-  .xp-side { display: none; }
-  .tabpanel { padding: 10px; }
+.notepad { max-height: 420px; }
+
+/* ── Touch screens (phones + tablets): bigger tap targets ── */
+@media (pointer: coarse) {
+  .tb { height: 38px; }
+  .tbtn { width: 32px; height: 30px; }
+  .task { height: 34px; }
+  .tab { padding: 9px 12px; font-size: 13px; }
+  .chip { padding: 5px 10px; font-size: 12px; }
+  .sm { padding: 11px 12px; font-size: 13px; }
+  .xpbtn { min-height: 38px; }
+  .linkbtn { padding: 4px 0; }
+  .pitem { padding: 12px 6px; }
+  .balloon-x { width: 30px; height: 30px; }
 }
+
+/* ── Compact = phones (class set from JS): home screen + full-screen app sheets ── */
+.os.compact .os-desk { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 14px 10px 18px; }
+.os.compact .dicons { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 6px 4px; max-height: none; }
+.os.compact .dicon { width: auto; min-height: 78px; padding: 8px 2px; justify-content: flex-start; }
+.os.compact .dicon svg { width: 42px; height: 42px; }
+.widget {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; margin-bottom: 16px; padding: 12px;
+  background: rgba(236, 233, 216, .96); border: 1px solid #0b3a8c; border-radius: 8px; box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+}
+.widget-avatar {
+  width: 56px; height: 56px; border-radius: 6px; border: 2px solid #fff; box-shadow: 0 0 0 1px #7f9db9; display: grid; place-items: center;
+  background: linear-gradient(135deg, #2d6bd3, #0b3a8c); color: #fff; font: bold 22px 'Trebuchet MS', sans-serif;
+}
+.widget-name { display: block; font: bold 18px 'Trebuchet MS', Tahoma, sans-serif; color: #0b3a8c; }
+.widget-role { display: block; font-size: 13px; color: #333; margin-top: 2px; }
+.widget-status { display: block; font-size: 12px; font-weight: bold; color: #1f7a1f; margin-top: 4px; }
+.widget-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+.widget-actions .xpbtn { flex: 1; }
+
+.os.compact .win.sheet {
+  position: fixed; top: 0; left: 0; right: 0; bottom: calc(40px + env(safe-area-inset-bottom));
+  width: auto; height: auto; max-width: none; max-height: none; border: 0; border-radius: 0; box-shadow: none;
+}
+.os.compact .win.sheet .tb { height: 46px; margin: 0; padding: 0 6px 0 12px; border-radius: 0; cursor: default; font-size: 14px; padding-top: env(safe-area-inset-top); box-sizing: content-box; }
+.os.compact .win.sheet .tbtn { width: 38px; height: 34px; }
+
+.os.compact .startbtn { padding: 0 16px 0 10px; font-size: 17px; }
+.os.compact .task { width: 46px; flex: 0 0 auto; justify-content: center; padding: 0; }
+.os.compact .task-label, .os.compact .tray-status { display: none; }
+.os.compact .tray { padding: 0 10px; }
+.os.compact .startmenu { width: 100%; border-radius: 0; border-left: 0; border-right: 0; }
+
+.os.compact .xp-side { display: none; }
+.os.compact .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 8px 6px 0; }
+.os.compact .tabs::-webkit-scrollbar { display: none; }
+.os.compact .tab { flex-shrink: 0; }
+.os.compact .tabpanel { margin: 0 6px 6px; padding: 10px; }
+.os.compact .skill-row { grid-template-columns: minmax(0, 1fr) !important; gap: 6px !important; }
+.os.compact .form-grid { grid-template-columns: minmax(0, 1fr) !important; gap: 4px !important; }
+.os.compact .form-grid label, .os.compact .form-grid > span:not(.field) { margin-top: 6px; }
+.os.compact .facts { grid-template-columns: minmax(0, 1fr) !important; row-gap: 2px !important; }
+.os.compact .facts dd { margin-bottom: 8px !important; }
+.os.compact .field { font-size: 16px; }
+.os.compact .resume-wrap { padding: 8px !important; }
+.os.compact .paper { padding: 18px 16px !important; }
+.os.compact .notepad { max-height: none; }
+.os.compact .pgrid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+.os.compact .hide-sm { display: none !important; }
+
 @media (prefers-reduced-motion: no-preference) {
   .win { animation: winOpen .14s ease-out; }
+  .os.compact .win.sheet { animation: sheetUp .2s ease-out; }
   @keyframes winOpen { from { transform: scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+  @keyframes sheetUp { from { transform: translateY(28px); opacity: 0; } to { transform: none; opacity: 1; } }
 }
 
 /* ── Boot + welcome screens ─────────────────────── */

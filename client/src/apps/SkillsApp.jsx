@@ -69,6 +69,7 @@ export default function SkillsApp({ openApp, payload }) {
                   <div
                     key={s.name}
                     id={`skill-${s.name}`}
+                    className="skill-row"
                     style={{
                       display: 'grid', gridTemplateColumns: 'minmax(150px, 200px) minmax(0, 1fr)', gap: 10,
                       padding: '8px 10px', border: `1px solid ${on ? '#e68b2c' : '#e2e2da'}`,
